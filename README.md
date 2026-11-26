@@ -1,65 +1,122 @@
+
 # Expense Tracker 💸
 
-A full-stack MERN (MongoDB, Express, React, Node.js) application to manage and track your personal expenses with authentication, category-wise tracking, and dashboards.
+A full-stack MERN Expense Tracker application that helps users manage their personal finances, track expenses, organize spending by category, and visualize financial insights through an interactive dashboard.
 
----
+## 🚀 Project Overview
 
-## 🚀 Live Links
+The Expense Tracker is a web application designed to make expense management simple and efficient. Users can register, log in, manage their expenses, filter transactions, and view spending insights. The application also includes administrative features for managing users, viewing expenses, and monitoring audit logs.
 
-- 🔗 **Frontend (Vercel)**: [https://expense-tracker-topaz-six.vercel.app](https://expense-tracker-topaz-six.vercel.app)
-- 🔗 **Backend (Render)**: [https://expense-tracker-ooym.onrender.com](https://expense-tracker-ooym.onrender.com)
-- 🔗 **GitHub Repository**: [https://github.com/sharmaHarshit2000/expense-tracker](https://github.com/sharmaHarshit2000/expense-tracker)
+## ✨ Features
 
----
-
-## 📦 Features
-
-- User Registration & Login (JWT-based)
-- Add, Edit, and Delete Expenses
-- Expense Filtering by Date and Category
-- Dashboard for Total and Recent Expenses
-- Admin Panel to View All Expenses and Audit Logs
-- CSV Export for Admins
-- Insight Charts using Recharts
-- Responsive UI with TailwindCSS / Material UI
-- Toast Notifications for Feedback
-
----
+- 🔐 User Registration and Login with JWT Authentication
+- 💰 Add, Edit, and Delete Expenses
+- 📂 Category-wise Expense Tracking
+- 📅 Filter Expenses by Date and Category
+- 📊 Dashboard with Total and Recent Expenses
+- 📈 Interactive Charts and Spending Insights
+- 🛠️ Admin Panel for Managing and Viewing Expenses
+- 📋 Audit Logs for Activity Monitoring
+- 📥 CSV Export for Admins
+- 🔔 Toast Notifications
+- 📱 Responsive User Interface
 
 ## 🧰 Tech Stack
 
-- **Frontend:** React, Redux Toolkit, TailwindCSS or MUI, Axios
-- **Backend:** Node.js, Express.js, MongoDB, Mongoose, JWT
-- **Deployment:** Render (Backend), Vercel/Render (Frontend)
-- **Charting:** Recharts (Insights)
+### Frontend
+- React.js
+- Redux Toolkit
+- Axios
+- Tailwind CSS / Material UI
 
----
+### Backend
+- Node.js
+- Express.js
+- MongoDB
+- Mongoose
+- JSON Web Token (JWT)
 
-## 🚀 Getting Started
+### Charts & Visualization
+- Recharts
+
+### Deployment
+- Vercel (Frontend)
+- Render (Backend)
+
+## 🌐 Project Links
+
+- **GitHub Repository:** [Expense Tracker](https://github.com/dharmikpatel768/expense-tracker)
+
+### Original Demo
+The following demo links are from the original project deployment:
+
+- **Frontend:** https://expense-tracker-topaz-six.vercel.app
+- **Backend:** https://expense-tracker-ooym.onrender.com
+
+## 📂 Project Structure
+
+```text
+expense-tracker/
+│
+├── backend/
+│   ├── config/
+│   ├── controllers/
+│   ├── middlewares/
+│   ├── models/
+│   ├── routes/
+│   ├── utils/
+│   └── server.js
+│
+├── frontend/
+│   ├── src/
+│   │   ├── api/
+│   │   ├── components/
+│   │   ├── context/
+│   │   ├── pages/
+│   │   ├── App.jsx
+│   │   └── main.jsx
+│   ├── public/
+│   └── package.json
+│
+└── README.md
+```
+
+## ⚙️ Installation and Setup
+
+### Prerequisites
+
+Make sure you have the following installed:
+
+- Node.js
+- npm
+- MongoDB database
+- Git
 
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/sharmaHarshit2000/expense-tracker.git
+git clone https://github.com/dharmikpatel768/expense-tracker.git
 cd expense-tracker
 ```
 
 ### 2. Backend Setup
+
+Navigate to the backend folder:
 
 ```bash
 cd backend
 npm install
 ```
 
-Create a `.env` file in `backend/`:
+Create a `.env` file inside the `backend` directory:
 
 ```env
 PORT=5000
-MONGO_URI=your_mongo_db_uri
-JWT_SECRET=your_jwt_secret
+MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_secret_key
 ```
 
-Start the backend:
+Start the backend server:
 
 ```bash
 npm run dev
@@ -67,15 +124,17 @@ npm run dev
 
 ### 3. Frontend Setup
 
+Open a new terminal and navigate to the frontend folder:
+
 ```bash
 cd frontend
 npm install
 ```
 
-Create a `.env` file in `frontend/`:
+Create a `.env` file inside the `frontend` directory:
 
 ```env
-VITE_API_BASE_URL=https://your-backend-service.onrender.com/api
+VITE_API_BASE_URL=http://localhost:5000/api
 ```
 
 Start the frontend:
@@ -84,130 +143,31 @@ Start the frontend:
 npm run dev
 ```
 
----
+The frontend will provide a local URL in the terminal, usually:
 
-## ⚙️ Deployment
-
-### Backend (Render):
-
-- Connect GitHub repo
-- Add Environment Variables (`MONGO_URI`, `JWT_SECRET`)
-- Set build command: `npm install`
-- Set start command: `node index.js` or `npm start`
-
-### Frontend (Vercel or Render):
-
-- Set `VITE_API_BASE_URL` to backend's deployed URL
-- Set build command: `npm run build`
-- Output directory: `dist` (for Vite)
-
----
-
-## 📁 Folder Structure
-
-```txt
-expense-tracker/
-├── backend/
-│   ├── server.js
-│   ├── config/
-│   ├── middlewares/
-│   │   ├── authMiddleware.js
-│   │   ├── errorHandler.js
-│   │   └── notFound.js
-│   ├── routes/
-│   │   ├── authRoutes.js
-│   │   ├── expenseRoutes.js
-│   │   └── auditRoutes.js
-│   ├── controllers/
-│   │   ├── authController.js
-│   │   ├── expenseController.js
-│   │   └── auditController.js
-│   ├── models/
-│   │   ├── User.js
-│   │   ├── Expense.js
-│   │   └── AuditLog.js
-│   └── utils/
-│       └── generateToken.js
-│
-├── frontend/
-│   ├── App.jsx
-│   ├── main.jsx
-│   ├── components/
-│   │   ├── Header.jsx
-│   │   ├── ProtectedRoute.jsx
-│   │   ├── Footer.jsx
-│   ├── pages/
-│   │   ├── LoginPage.jsx
-│   │   ├── RegisterPage.jsx
-│   │   ├── Dashboard.jsx
-│   │   ├── AdminPanel.jsx
-│   │   ├── ExpenseForm.jsx
-│   │   ├── AuditLogs.jsx
-│   │   └── Insight.jsx
-│   ├── context/
-│   │   └── AuthContext.jsx
-│   ├── api/
-│   │   ├── auth.js
-│   │   ├── audit.js
-│   │   ├── expense.js
-│   │   └── axios.js
-│
-├── screenshots/
-│   ├── login.png
-│   ├── register.png
-│   ├── dashboard.png
-│   ├── expenses.png
-│   ├── admin-panel.png
-│   ├── audit-logs.png
-│   └── insight.png
+```text
+http://localhost:5173
 ```
 
----
+Open that URL in your browser to use the application.
 
-## 📸 Screenshots
+## 🔒 Environment Variables
 
-🧑‍💼 To view **Audit Logs** and **Admin Panel**, login as an **admin** user.
+| Variable | Description |
+|---|---|
+| `PORT` | Backend server port |
+| `MONGO_URI` | MongoDB connection string |
+| `JWT_SECRET` | Secret key used for authentication |
+| `VITE_API_BASE_URL` | Backend API URL for the frontend |
 
----
+> Never upload your `.env` files or expose passwords, database credentials, or secret keys in your GitHub repository.
 
-### 🔐 Login Page  
-![Login](./screenshots/login.png)
+## 👨‍💻 Author
 
----
+**Dharmik Patel**
 
-### 📝 Register Page  
-![Register](./screenshots/register.png)
+- GitHub: [dharmikpatel768](https://github.com/dharmikpatel768)
 
----
+## 📄 License
 
-### 📊 Dashboard  
-![Dashboard](./screenshots/dashboard.png)
-
----
-
-### 💰 Expenses  
-![Expenses](./screenshots/expenses.png)
-
----
-
-### 📁 Audit Logs  
-![Audit Logs](./screenshots/audit-logs.png)
-
----
-
-### 🛠️ Admin Panel  
-![Admin Panel](./screenshots/admin-panel.png)
-
----
-
-### 📈 Insights (Charts via Recharts)
-![Insights](./screenshots/insight.png)
-
----
-
-## 🧑‍💻 Author
-
-**Harshit Sharma**  
-📧 harshitsharma9989@gmail.com  
-📞 9369966830  
-🔗 [GitHub Profile](https://github.com/sharmaHarshit2000)
+This project is intended for educational and learning purposes.
